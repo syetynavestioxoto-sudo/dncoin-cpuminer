@@ -11,10 +11,10 @@ pub struct Opt {
     /// Enable debug logging level
     pub debug: bool,
     #[clap(short = 'a', long = "mining-address", display_order = 0)]
-    /// The Kaspa address for the miner reward
+    /// The DNCoin address for the miner reward
     pub mining_address: String,
-    #[clap(short = 's', long = "kaspad-address", default_value = "127.0.0.1", display_order = 1)]
-    /// The IP of the kaspad instance
+    #[clap(short = 's', long = "dncoin-address", default_value = "127.0.0.1", display_order = 1)]
+    /// The IP of the DNCoin node
     pub kaspad_address: String,
 
     #[clap(long = "devfund", display_order = 6)]
@@ -26,7 +26,7 @@ pub struct Opt {
     pub devfund_percent: u16,
 
     #[clap(short, long, display_order = 2)]
-    /// Kaspad port [default: Mainnet = 16110, Testnet = 16210]
+    /// Kaspad port [default: Mainnet = 26110, Testnet = 26210]
     port: Option<u16>,
 
     #[clap(long, display_order = 4)]
@@ -36,13 +36,13 @@ pub struct Opt {
     /// Amount of miner threads to launch [default: number of logical cpus]
     pub num_threads: Option<u16>,
     #[clap(long = "mine-when-not-synced", display_order = 8)]
-    /// Mine even when kaspad says it is not synced, only useful when passing `--allow-submit-block-when-not-synced` to kaspad  [default: false]
+    /// Mine even when the DNCoin node says it is not synced, useful with `--allow-submit-block-when-not-synced` on the node [default: false]
     pub mine_when_not_synced: bool,
     #[clap(long = "throttle", display_order = 9)]
     /// Throttle (milliseconds) between each pow hash generation (used for development testing)
     pub throttle: Option<u64>,
     #[clap(long, display_order = 10)]
-    /// Output logs in alternative format (same as kaspad)
+    /// Output logs in alternative format (same as the DNCoin node)
     pub altlogs: bool,
     #[clap(long = "user-agent-suffix", display_order = 11)]
     /// Custom user agent suffix (max 20 characters)
@@ -83,7 +83,7 @@ impl Opt {
             let port = self.port();
             self.kaspad_address = format!("grpc://{}:{}", self.kaspad_address, port);
         }
-        log::info!("Kaspad address: {}", self.kaspad_address);
+        log::info!("DNCoin node address: {}", self.kaspad_address);
 
         if let Some(suffix) = &self.user_agent_suffix {
             if suffix.contains('/') {
@@ -98,7 +98,7 @@ impl Opt {
     }
 
     fn port(&mut self) -> u16 {
-        *self.port.get_or_insert(if self.testnet { 16210 } else { 16110 })
+        *self.port.get_or_insert(if self.testnet { 26210 } else { 26110 })
     }
 
     pub fn log_level(&self) -> LevelFilter {

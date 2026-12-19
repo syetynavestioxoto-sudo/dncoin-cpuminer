@@ -100,7 +100,7 @@ impl KaspadHandler {
             }
             match msg.payload {
                 Some(payload) => self.handle_message(payload, miner).await?,
-                None => warn!("kaspad message payload is empty"),
+                None => warn!("DNCoin node message payload is empty"),
             }
         }
         Ok(())
@@ -126,7 +126,7 @@ impl KaspadHandler {
                 }
                 info!("Get block response: {:?}", msg);
             }
-            Payload::GetInfoResponse(info) => info!("Kaspad version: {}", info.server_version),
+            Payload::GetInfoResponse(info) => info!("DNCoin node version: {}", info.server_version),
             Payload::NotifyNewBlockTemplateResponse(res) => match res.error {
                 None => info!("Registered for new template notifications"),
                 Some(e) => error!("Failed registering for new template notifications: {:?}", e),

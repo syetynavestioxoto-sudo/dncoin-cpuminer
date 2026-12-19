@@ -109,7 +109,7 @@ impl MinerManager {
                 return Ok(());
             }
             self.is_synced = false;
-            warn!("Kaspad is not synced, skipping current template");
+            warn!("DNCoin node is not synced, skipping current template");
             None
         };
 
@@ -176,7 +176,7 @@ impl MinerManager {
             let hashes = hashes_tried.swap(0, Ordering::Relaxed);
             let rate = (hashes as f64) / (now - last_instant).as_secs_f64();
             if hashes == 0 && i % 2 == 0 {
-                warn!("Kaspad is still not synced");
+                warn!("DNCoin node is still not synced");
             } else if hashes != 0 {
                 let (rate, suffix) = Self::hash_suffix(rate);
                 info!("Current hashrate is: {:.2} {}", rate, suffix);

@@ -99,7 +99,7 @@ async fn main() -> Result<(), Error> {
         let mut miner_manager =
             MinerManager::new(client.send_channel.clone(), opt.num_threads, throttle, shutdown.clone());
         client.listen(&mut miner_manager, shutdown.clone()).await?;
-        warn!("Disconnected from kaspad, retrying");
+        warn!("Disconnected from DNCoin node, retrying");
     }
     Ok(())
 }

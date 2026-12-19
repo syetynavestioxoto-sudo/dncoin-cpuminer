@@ -377,6 +377,32 @@ dependencies = [
 ]
 
 [[package]]
+name = "dncoin-miner"
+version = "0.2.7"
+dependencies = [
+ "arc-swap",
+ "blake2b_simd",
+ "cc",
+ "chrono",
+ "clap",
+ "env_logger",
+ "keccak",
+ "log",
+ "num_cpus",
+ "parking_lot",
+ "prost",
+ "prost-build",
+ "prost-types",
+ "rand",
+ "sha3",
+ "shuttle",
+ "tokio",
+ "tokio-stream",
+ "tonic",
+ "tonic-build",
+]
+
+[[package]]
 name = "either"
 version = "1.9.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -752,32 +778,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cee9c64da59eae3b50095c18d3e74f8b73c0b86d2792824ff01bbce68ba229ca"
 dependencies = [
  "wasm-bindgen",
-]
-
-[[package]]
-name = "kaspa-miner"
-version = "0.2.7"
-dependencies = [
- "arc-swap",
- "blake2b_simd",
- "cc",
- "chrono",
- "clap",
- "env_logger",
- "keccak",
- "log",
- "num_cpus",
- "parking_lot",
- "prost",
- "prost-build",
- "prost-types",
- "rand",
- "sha3",
- "shuttle",
- "tokio",
- "tokio-stream",
- "tonic",
- "tonic-build",
 ]
 
 [[package]]
